@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunday Chemistry Test | Master Chemistry</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #121026 0%, #1f173d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .header-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .header-card h1 {
+            color: #f5b942;
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+        .header-card p {
+            color: #cfcce0;
+            font-size: 14px;
+        }
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: rgba(245, 185, 66, 0.15);
+            border: 1px solid #f5b942;
+            color: #f5b942;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .timer-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: #231b42;
+            border: 1px solid #f5b942;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .timer-text {
+            color: #f5b942;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .name-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .name-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #f5b942;
+            font-weight: 600;
+        }
+        .name-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .q-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: #ffffff;
+        }
+        .option {
+            display: block;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+        .option:hover {
+            background: rgba(245, 185, 66, 0.12);
+            border-color: #f5b942;
+        }
+        .option input {
+            margin-right: 10px;
+            accent-color: #f5b942;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #f59e0b, #f5b942);
+            color: #121026;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+        .result-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid #f5b942;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .score-big {
+            font-size: 42px;
+            font-weight: bold;
+            color: #f5b942;
+            margin: 10px 0;
+        }
+        .correct-opt {
+            background: rgba(34, 197, 94, 0.2) !important;
+            border-color: #22c55e !important;
+            color: #86efac;
+        }
+        .wrong-opt {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .footer {
+            text-align: center;
+            color: #8b86a3;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-card">
+        <h1>🧪 Sunday Chemistry Test</h1>
+        <p>Class 11 HSC Science • Chapters 1 to 4 (Basic Concepts)</p>
+        <div class="badge-row">
+            <span class="badge">🎯 20 Questions</span>
+            <span class="badge">⭐ 20 Marks</span>
+            <span class="badge">⏱️ 20 Minutes</span>
+        </div>
+    </div>
+
+    <div class="timer-bar" id="timerBar">
+        <span>Master Chemistry</span>
+        <span class="timer-text" id="timer">⏱️ 20:00</span>
+    </div>
+
+    <div class="name-box" id="nameSection">
+        <label for="studentName">Student Full Name:</label>
+        <input type="text" id="studentName" placeholder="Enter your full name...">
+    </div>
+
+    <div class="result-card" id="resultCard">
+        <h2>🎉 Test Completed!</h2>
+        <p id="studentDisplay" style="margin-top: 8px; color: #cfcce0;"></p>
+        <div class="score-big" id="scoreText">0 / 20</div>
+        <p id="percentageText" style="color: #86efac; font-weight: 600;"></p>
+        <p style="margin-top: 10px; font-size: 13px; color: #cfcce0;">Scroll down to check your correct & wrong answers.</p>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">✅ Submit Test</button>
+
+    <div class="footer">Created by Kunal Ganeshakar • Master Chemistry</div>
+</div>
+
+<script>
+    const questions = [
+        // Chapter 1: Some Basic Concepts of Chemistry
+        { q: "1. The SI unit of amount of substance is:", opts: ["Kilogram", "Mole", "Gram", "Candela"], ans: 1 },
+        { q: "2. Avogadro's number (Nₐ) is equal to:", opts: ["6.022 × 10²²", "6.022 × 10²³", "6.022 × 10²⁴", "3.011 × 10²³"], ans: 1 },
+        { q: "3. Which of the following is a homogeneous mixture?", opts: ["Sand in water", "Oil and water", "Salt dissolved in water", "Chalk in water"], ans: 2 },
+        { q: "4. The molar mass of water (H₂O) is:", opts: ["16 g/mol", "17 g/mol", "18 g/mol", "20 g/mol"], ans: 2 },
+        { q: "5. The Law of Conservation of Mass was proposed by:", opts: ["John Dalton", "Antoine Lavoisier", "Joseph Proust", "Avogadro"], ans: 1 },
+
+        // Chapter 2: Introduction to Analytical Chemistry
+        { q: "6. The number of significant figures in 0.0025 is:", opts: ["2", "3", "4", "5"], ans: 0 },
+        { q: "7. Closeness of a measured value to the true value is called:", opts: ["Precision", "Accuracy", "Error", "Deviation"], ans: 1 },
+        { q: "8. The empirical formula of glucose (C₆H₁₂O₆) is:", opts: ["C₂H₄O₂", "CH₂O", "CHO", "C₃H₆O₃"], ans: 1 },
+        { q: "9. Agreement of repeated measurements of the same quantity is called:", opts: ["Accuracy", "Precision", "Significant figure", "Least count"], ans: 1 },
+        { q: "10. The percentage of carbon in methane (CH₄) is:", opts: ["25%", "50%", "75%", "80%"], ans: 2 },
+
+        // Chapter 3: Basic Analytical Techniques
+        { q: "11. The process of separating an insoluble solid from a liquid using filter paper is:", opts: ["Distillation", "Crystallization", "Filtration", "Sublimation"], ans: 2 },
+        { q: "12. Simple distillation is used to separate liquids having a large difference in their:", opts: ["Melting points", "Boiling points", "Densities", "Colors"], ans: 1 },
+        { q: "13. Which technique separates components based on differential adsorption?", opts: ["Filtration", "Chromatography", "Evaporation", "Decantation"], ans: 1 },
+        { q: "14. In paper chromatography, the stationary phase is:", opts: ["Filter paper only", "Water trapped in cellulose paper", "Organic solvent", "Silica gel"], ans: 1 },
+        { q: "15. Fractional distillation is used when the difference in boiling points of two miscible liquids is:", opts: ["Very large", "Small (less than 25°C)", "Zero", "More than 100°C"], ans: 1 },
+
+        // Chapter 4: Structure of Atom
+        { q: "16. Who discovered the electron?", opts: ["E. Rutherford", "J. J. Thomson", "James Chadwick", "Niels Bohr"], ans: 1 },
+        { q: "17. The atomic number (Z) of an element is equal to the number of:", opts: ["Neutrons", "Protons", "Protons + Neutrons", "Nucleons"], ans: 1 },
+        { q: "18. Atoms of the same element with same atomic number but different mass numbers are:", opts: ["Isobars", "Isotones", "Isotopes", "Isomers"], ans: 2 },
+        { q: "19. The maximum number of electrons that can be accommodated in a p-subshell is:", opts: ["2", "6", "10", "14"], ans: 1 },
+        { q: "20. According to Aufbau principle, electrons fill orbitals in increasing order of their:", opts: ["Size", "Mass", "Energy", "Shape"], ans: 2 }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+    questions.forEach((item, index) => {
+        let html = `<div class="question-card" id="qcard_${index}">
+            <div class="q-title">${item.q}</div>`;
+        item.opts.forEach((opt, optIdx) => {
+            html += `<label class="option" id="lbl_${index}_${optIdx}">
+                <input type="radio" name="q${index}" value="${optIdx}"> ${opt}
+            </label>`;
+        });
+        html += `</div>`;
+        quizForm.innerHTML += html;
+    });
+
+    // Timer Logic (20 Minutes)
+    let timeLeft = 20 * 60;
+    let submitted = false;
+    const timerDisplay = document.getElementById("timer");
+
+    const timerInterval = setInterval(() => {
+        if (submitted) return;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        timerDisplay.textContent = `⏱️ ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            submitQuiz();
+        }
+        timeLeft--;
+    }, 1000);
+
+    function submitQuiz() {
+        if (submitted) return;
+        const nameInput = document.getElementById("studentName").value.trim();
+        if (!nameInput && timeLeft > 0) {
+            alert("Please enter your full name before submitting!");
+            document.getElementById("studentName").focus();
+            return;
+        }
+
+        submitted = true;
+        clearInterval(timerInterval);
+        let score = 0;
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const correctLbl = document.getElementById(`lbl_${index}_${item.ans}`);
+            correctLbl.classList.add("correct-opt");
+
+            if (selected) {
+                const userAns = parseInt(selected.value);
+                if (userAns === item.ans) {
+                    score++;
+                } else {
+                    document.getElementById(`lbl_${index}_${userAns}`).classList.add("wrong-opt");
+                }
+            }
+            // Disable all inputs
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(inp => inp.disabled = true);
+        });
+
+        document.getElementById("studentDisplay").textContent = `Student: ${nameInput || "Guest"}`;
+        document.getElementById("scoreText").textContent = `${score} / ${questions.length}`;
+        document.getElementById("percentageText").textContent = `Accuracy: ${Math.round((score / questions.length) * 100)}%`;
+        document.getElementById("resultCard").style.display = "block";
+        document.getElementById("submitBtn").style.display = "none";
+        document.getElementById("timerBar").style.display = "none";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
