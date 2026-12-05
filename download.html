@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- SEO Meta Tags -->
+  <title>Master Chemistry App | Created by Kunal Ganeshakar</title>
+  <meta name="description" content="Download the official Master Chemistry Android App created by Kunal Ganeshakar. Class 11th & 12th HSC Science Notes, PDFs, 3D Models, Sunday Tests & AI Tutor.">
+  <meta name="keywords" content="Master Chemistry, Kunal Ganeshakar, Kunal Ganeshkar, Class 11th & 12th HSC Science, Chemistry Notes App, Maharashtra Board Chemistry APK">
+  <meta name="author" content="Kunal Naresh Ganeshakar">
+  <meta property="og:title" content="Master Chemistry App — Created by Kunal Ganeshakar">
+  <meta property="og:description" content="Class 11th & 12th HSC Science • Smart Learning App. Download Free APK (37.2 MB)!">
+  <meta property="og:type" content="website">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #070a19;
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(124, 58, 237, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 18% 75%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
+        linear-gradient(160deg, #090d24 0%, #0d1230 50%, #060917 100%);
+      background-attachment: fixed;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 18px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Circular Glowing Logo */
+    .logo-ring {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 18px auto;
+      border-radius: 50%;
+      border: 3px solid #f5c354;
+      background: #13183d;
+      box-shadow: 0 0 30px rgba(245, 195, 84, 0.45), 0 0 12px rgba(56, 189, 248, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Main Title */
+    .app-title {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .app-title .gold {
+      color: #f4be49;
+    }
+    .app-title .white {
+      color: #ffffff;
+    }
+
+    /* Creator Name right below App Title */
+    .creator-name {
+      display: inline-block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 5px 15px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Class 11th & 12th Subtitle below Creator Name */
+    .app-subtitle {
+      font-size: 14.5px;
+      color: #d8dff2;
+      margin-bottom: 20px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .app-subtitle .cyan {
+      color: #5eead4;
+      font-weight: 700;
+    }
+
+    /* Info Badges Row */
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .info-badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 -1px 0 rgba(255, 209, 102, 0.25);
+    }
+
+    /* Big Download & Share Buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 310px;
+      margin: 0 auto 30px auto;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f9d163 0%, #e69d2c 100%);
+      color: #0b0e1f;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 26px rgba(245, 179, 53, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-download:active {
+      transform: scale(0.97);
+    }
+
+    .btn-share {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 50px;
+      border: 1.8px solid #56d6e6;
+      background: rgba(56, 189, 248, 0.1);
+      color: #b8f1f8;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28), inset 0 0 12px rgba(56, 189, 248, 0.12);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-share:active {
+      transform: scale(0.97);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* 2x2 Feature Cards Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .feature-card {
+      background: rgba(18, 25, 54, 0.72);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      border-bottom-color: rgba(245, 195, 84, 0.45);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: left;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(94, 234, 212, 0.2);
+    }
+    .f-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .f-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+
+    /* Footer */
+    .footer-note {
+      font-size: 12.5px;
+      color: #9aa4c8;
+      margin-top: 8px;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #161d42;
+      color: #ffd166;
+      border: 1px solid #ffd166;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-wrapper">
+    <!-- App Logo -->
+    <div class="logo-ring" id="logoContainer">
+      <img id="appLogoImg" src="logo.png" alt="Master Chemistry Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
+      <span id="logoFallback" style="display:none;">⚛️</span>
+    </div>
+
+    <!-- 1. App Name -->
+    <h1 class="app-title"><span class="gold">Master</span> <span class="white">Chemistry</span></h1>
+
+    <!-- 2. Creator Name right below App Name -->
+    <div class="creator-name">Created by Kunal Ganeshakar</div>
+
+    <!-- 3. Class 11th & 12th Subtitle below Creator Name -->
+    <p class="app-subtitle">
+      Class 11th &amp; 12th HSC Science • <span class="cyan">Smart Learning App</span>
+    </p>
+
+    <!-- 4. Version & Size Badges -->
+    <div class="badges-row">
+      <span class="info-badge">v1.0</span>
+      <span class="info-badge">37.2 MB</span>
+      <span class="info-badge">Free APK</span>
+    </div>
+
+    <!-- 5. Big Download & Share Buttons -->
+    <div class="btn-stack">
+      <a href="https://github.com/kunalganeshakr-cmd/Chemestry-3d/releases/download/v1.0/masterchemistry.apk"
+         download="Master_Chemistry.apk"
+         class="btn-download"
+         onclick="showToast('⬇️ Downloading Master Chemistry App...')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        DOWNLOAD APP
+      </a>
+
+      <button type="button" class="btn-share" onclick="shareDownloadPage()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        SHARE PAGE
+      </button>
+    </div>
+
+    <!-- 6. 2x2 Features Grid -->
+    <section class="features-grid">
+      <div class="feature-card">
+        <span class="f-icon">📚</span>
+        <div class="f-title">12<sup>th</sup> Notes &amp; PDFs</div>
+      </div>
+      <div class="feature-card">
+        <span class="f-icon">🧊</span>
+        <div class="f-title">3D Models</div>
+      </div>
+      <div class="feature-card">
+        <span class="f-icon">📅</span>
+        <div class="f-title">Sunday Tests</div>
+      </div>
+      <div class="feature-card">
+        <span class="f-icon">🤖</span>
+        <div class="f-title">AI Tutor</div>
+      </div>
+    </section>
+
+    <div class="footer-note">Official Android App • Maharashtra HSC Board</div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    // Automatically load latest logo from Firebase if uploaded in Admin App
+    fetch("https://master-chemestry-default-rtdb.firebaseio.com/appConfig/logo.json")
+      .then(res => res.json())
+      .then(logoUrl => {
+        if (logoUrl && typeof logoUrl === "string") {
+          const img = document.getElementById("appLogoImg");
+          img.src = logoUrl;
+          img.style.display = "block";
+          document.getElementById("logoFallback").style.display = "none";
+        }
+      })
+      .catch(() => {});
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    async function shareDownloadPage() {
+      const pageUrl = window.location.href;
+      const shareData = {
+        title: "Master Chemistry App — Created by Kunal Ganeshakar",
+        text: "🧪 Download the Official Master Chemistry App (Class 11th & 12th HSC Science) — Free Notes, 3D Models, Sunday Tests & AI Tutor!",
+        url: pageUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {
+          // User cancelled share
+        }
+      } else if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(pageUrl);
+          showToast("🔗 लिंक कॉपी झाली! आता WhatsApp वर शेअर करा.");
+        } catch (e) {
+          window.open("https://wa.me/?text=" + encodeURIComponent(shareData.text + " " + pageUrl), "_blank");
+        }
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(shareData.text + " " + pageUrl), "_blank");
+      }
+    }
+  </script>
+
+</body>
+</html>
